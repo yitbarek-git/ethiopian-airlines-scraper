@@ -70,7 +70,7 @@ def scrape_flights():
             with open('flights.json', 'w', encoding='utf-8') as f:
                 json.dump(flights_data, f, indent=4)
             
-            # Now return the data to the browser
+          
             return jsonify(flights_data)
 
     except Exception as e:
