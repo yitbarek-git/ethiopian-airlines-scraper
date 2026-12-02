@@ -9,17 +9,7 @@ app = Flask(__name__)
 URL = "https://www.ethiopianairlines.com/en-et/"
 SELECTOR = 'div[data-test="card-container"]'
 
-
 @app.route('/')
-def home():
-    return jsonify({
-        "status": "running",
-        "message": "Ethiopian Airlines scraper is live.",
-        "endpoint": "/scrape"
-    })
-
-
-@app.route('/scrape')
 def scrape_flights():
 
     try:

@@ -1,8 +1,8 @@
 [
     {
         "route": "Addis Ababa (ADD) to Dubai (DXB)",
-        "dates": "Jan 2, 2027 - Oct 10, 2027",
-        "price": "ETB 47,993"
+        "dates": "Dec 7, 2026 - Dec 7, 2026",
+        "price": "ETB 72,062"
     },
     {
         "route": "Addis Ababa (ADD) to Nairobi (NBO)",
@@ -10,13 +10,8 @@
         "price": "ETB 115,934"
     },
     {
-        "route": "Addis Ababa (ADD) to Washington, D.C. (IAD)",
-        "dates": "Dec 23, 2026 - Jan 6, 2027",
-        "price": "ETB 202,162"
-    },
-    {
         "route": "Addis Ababa (ADD) to Guangzhou (CAN)",
-        "dates": "Dec 30, 2026 - Jan 9, 2027",
+        "dates": "Dec 25, 2026 - Dec 31, 2026",
         "price": "ETB 249,920"
     },
     {
@@ -35,14 +30,19 @@
         "price": "ETB 16,821"
     },
     {
-        "route": "Addis Ababa (ADD) to Gondar (GDQ)",
-        "dates": "Dec 8, 2026 - Dec 15, 2026",
-        "price": "ETB 54,983"
-    },
-    {
         "route": "Addis Ababa (ADD) to Dire Dawa (DIR)",
         "dates": "Dec 8, 2026 - Dec 13, 2026",
         "price": "ETB 16,371"
+    },
+    {
+        "route": "Addis Ababa (ADD) to Entebbe (EBB)",
+        "dates": "Dec 7, 2026 - Dec 10, 2026",
+        "price": "ETB 60,796"
+    },
+    {
+        "route": "Addis Ababa (ADD) to Arba Minch (AMH)",
+        "dates": "Dec 21, 2026 - Dec 31, 2026",
+        "price": "ETB 16,999"
     },
     {
         "route": "Addis Ababa (ADD) to Kombolcha (DSE)",
@@ -70,28 +70,28 @@
         "price": "ETB 34,637"
     },
     {
+        "route": "Addis Ababa (ADD) to Hawassa (AWA)",
+        "dates": "Dec 10, 2026 - Dec 14, 2026",
+        "price": "ETB 34,875"
+    },
+    {
         "route": "Addis Ababa (ADD) to Jijiga (JIJ)",
         "dates": "Dec 10, 2026 - Dec 19, 2026",
         "price": "ETB 39,121"
     },
     {
-        "route": "Addis Ababa (ADD) to Shire (SHC)",
-        "dates": "Dec 7, 2026 - Dec 14, 2026",
-        "price": "ETB 79,466"
-    },
-    {
-        "route": "Addis Ababa (ADD) to Hargeisa (HGA)",
-        "dates": "Apr 3, 2027 - Apr 22, 2027",
-        "price": "ETB 254,084"
-    },
-    {
-        "route": "Addis Ababa (ADD) to Djibouti (JIB)",
-        "dates": "Dec 2, 2026 - Dec 7, 2026",
-        "price": "ETB 273,491"
+        "route": "Addis Ababa (ADD) to Asosa (ASO)",
+        "dates": "Dec 21, 2026 - Dec 22, 2026",
+        "price": "ETB 41,789"
     },
     {
         "route": "Addis Ababa (ADD) to Entebbe (EBB)",
         "dates": "Dec 7, 2026 - Dec 14, 2026",
         "price": "ETB 283,021"
+    },
+    {
+        "route": "Addis Ababa (ADD) to Dar es Salaam (DAR)",
+        "dates": "Dec 2, 2026 - Dec 9, 2026",
+        "price": "ETB 329,530"
     }
 ]
