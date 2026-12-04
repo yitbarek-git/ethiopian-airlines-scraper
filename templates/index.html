@@ -1,204 +1,218 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ethiopian Airlines Flight Deals</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✈️</text></svg>"
+    />
+
     <style>
-        :root {
-            --et-green: #006837;
-            --et-yellow: #fcd116;
-            --et-red: #da121a;
-            --bg-color: #f4f6f9;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
-        }
+      :root {
+        --et-green: #006837;
+        --et-yellow: #fcd116;
+        --et-red: #da121a;
+        --bg-color: #f4f6f9;
+        --text-dark: #1e293b;
+        --text-muted: #64748b;
+      }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-dark);
-            margin: 0;
-            padding: 0;
-        }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-dark);
+        margin: 0;
+        padding: 0;
+      }
 
-        /* Header Banner */
-        header {
-            background: linear-gradient(135deg, var(--et-green), #004d28);
-            color: white;
-            padding: 2.5rem 1.5rem;
-            text-align: center;
-            border-bottom: 5px solid var(--et-yellow);
-        }
+      /* Header Banner */
+      header {
+        background: linear-gradient(135deg, var(--et-green), #004d28);
+        color: white;
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+        border-bottom: 5px solid var(--et-yellow);
+      }
 
-        header h1 {
-            margin: 0;
-            font-size: 2rem;
-            letter-spacing: -0.5px;
-        }
+      header h1 {
+        margin: 0;
+        font-size: 2rem;
+        letter-spacing: -0.5px;
+      }
 
-        header p {
-            margin: 0.5rem 0 0;
-            opacity: 0.9;
-            font-size: 1rem;
-        }
+      header p {
+        margin: 0.5rem 0 0;
+        opacity: 0.9;
+        font-size: 1rem;
+      }
 
-        /* Main Container */
-        .container {
-            max-width: 1100px;
-            margin: 2rem auto;
-            padding: 0 1.5rem;
-        }
+      /* Main Container */
+      .container {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+      }
 
-        /* Loading Spinner */
-        #loading {
-            text-align: center;
-            padding: 4rem 1rem;
-        }
+      /* Loading Spinner */
+      #loading {
+        text-align: center;
+        padding: 4rem 1rem;
+      }
 
-        .spinner {
-            width: 45px;
-            height: 45px;
-            border: 5px solid #e2e8f0;
-            border-top: 5px solid var(--et-green);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 1rem;
-        }
+      .spinner {
+        width: 45px;
+        height: 45px;
+        border: 5px solid #e2e8f0;
+        border-top: 5px solid var(--et-green);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1rem;
+      }
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
         }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
 
-        /* Responsive Flight Card Grid */
-        .flights-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-            gap: 1.5rem;
-        }
+      /* Responsive Flight Card Grid */
+      .flights-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 1.5rem;
+      }
 
-        .flight-card {
-            background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            border-top: 4px solid var(--et-green);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
+      .flight-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        border-top: 4px solid var(--et-green);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
 
-        .flight-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.12);
-        }
+      .flight-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.12);
+      }
 
-        .route {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-            color: var(--text-dark);
-        }
+      .route {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: var(--text-dark);
+      }
 
-        .dates {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            background: #f1f5f9;
-            padding: 0.4rem 0.75rem;
-            border-radius: 6px;
-            display: inline-block;
-            margin-bottom: 1.25rem;
-        }
+      .dates {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        background: #f1f5f9;
+        padding: 0.4rem 0.75rem;
+        border-radius: 6px;
+        display: inline-block;
+        margin-bottom: 1.25rem;
+      }
 
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid #e2e8f0;
-            padding-top: 1rem;
-        }
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 1rem;
+      }
 
-        .price-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            display: block;
-        }
+      .price-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        display: block;
+      }
 
-        .price {
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: var(--et-green);
-        }
+      .price {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: var(--et-green);
+      }
 
-        .book-btn {
-            background-color: var(--et-green);
-            color: white;
-            text-decoration: none;
-            padding: 0.55rem 1rem;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: background 0.2s;
-        }
+      .book-btn {
+        background-color: var(--et-green);
+        color: white;
+        text-decoration: none;
+        padding: 0.55rem 1rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: background 0.2s;
+      }
 
-        .book-btn:hover {
-            background-color: #004d28;
-        }
+      .book-btn:hover {
+        background-color: #004d28;
+      }
 
-        .error-box {
-            background: #fee2e2;
-            color: var(--et-red);
-            padding: 1.5rem;
-            border-radius: 8px;
-            text-align: center;
-            font-weight: 600;
-        }
+      .error-box {
+        background: #fee2e2;
+        color: var(--et-red);
+        padding: 1.5rem;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 600;
+      }
     </style>
-</head>
-<body>
-
+  </head>
+  <body>
     <header>
-        <h1>✈️ Ethiopian Airlines Flight Deals</h1>
-        <p>Live fares scraped directly from Ethiopian Airlines</p>
+      <h1>✈️ Ethiopian Airlines Flight Deals</h1>
+      <p>Live fares scraped directly from Ethiopian Airlines</p>
     </header>
 
     <div class="container">
-        <div id="loading">
-            <div class="spinner"></div>
-            <p>Fetching the latest flight fares... This takes about 5–10 seconds.</p>
-        </div>
+      <div id="loading">
+        <div class="spinner"></div>
+        <p>
+          Fetching the latest flight fares... This takes about 5–10 seconds.
+        </p>
+      </div>
 
-        <div id="flights-container" class="flights-grid"></div>
+      <div id="flights-container" class="flights-grid"></div>
     </div>
 
     <script>
-        async function loadFlights() {
-            const loadingDiv = document.getElementById('loading');
-            const container = document.getElementById('flights-container');
+      async function loadFlights() {
+        const loadingDiv = document.getElementById("loading");
+        const container = document.getElementById("flights-container");
 
-            try {
-                const response = await fetch('/api/flights');
-                const data = await response.json();
+        try {
+          const response = await fetch("/api/flights");
+          const data = await response.json();
 
-                loadingDiv.style.display = 'none';
+          loadingDiv.style.display = "none";
 
-                if (data.error) {
-                    container.innerHTML = `<div class="error-box">Error loading flights: ${data.error}</div>`;
-                    return;
-                }
+          if (data.error) {
+            container.innerHTML = `<div class="error-box">Error loading flights: ${data.error}</div>`;
+            return;
+          }
 
-                if (data.length === 0) {
-                    container.innerHTML = `<div class="error-box">No flight deals found at the moment.</div>`;
-                    return;
-                }
+          if (data.length === 0) {
+            container.innerHTML = `<div class="error-box">No flight deals found at the moment.</div>`;
+            return;
+          }
 
-                data.forEach(flight => {
-                    const card = document.createElement('div');
-                    card.className = 'flight-card';
-                    card.innerHTML = `
+          data.forEach((flight) => {
+            const card = document.createElement("div");
+            card.className = "flight-card";
+            card.innerHTML = `
                         <div>
                             <div class="route">${flight.route}</div>
                             <div class="dates">📅 ${flight.dates}</div>
@@ -211,18 +225,16 @@
                             <a href="https://www.ethiopianairlines.com/en-et/" target="_blank" class="book-btn">Book Now</a>
                         </div>
                     `;
-                    container.appendChild(card);
-                });
-
-            } catch (err) {
-                loadingDiv.style.display = 'none';
-                container.innerHTML = `<div class="error-box">Failed to connect to the server.</div>`;
-            }
+            container.appendChild(card);
+          });
+        } catch (err) {
+          loadingDiv.style.display = "none";
+          container.innerHTML = `<div class="error-box">Failed to connect to the server.</div>`;
         }
+      }
 
-        // Start fetching flights as soon as the page loads
-        loadFlights();
+      // Start fetching flights as soon as the page loads
+      loadFlights();
     </script>
-
-</body>
+  </body>
 </html>
