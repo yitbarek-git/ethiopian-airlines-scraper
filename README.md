@@ -1,17 +1,17 @@
-
 # ✈️ Ethiopian Airlines Flight Scraper
 
 <p align="center">
-  <strong>A Python-powered web scraper for extracting Ethiopian Airlines flight routes, dates, and prices.</strong>
+  <strong>A Python-powered web scraper and live dashboard for extracting Ethiopian Airlines flight routes, dates, and prices.</strong>
   <br />
-  Automate flight data collection with Flask and Playwright.
+  Automate flight data collection with Flask, Playwright, and an HTML/CSS frontend.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
   <img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright" />
-  <img src="https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white" alt="JSON" />
+  <img src="https://shields.io" alt="HTML5" />
+  <img src="https://shields.io" alt="CSS3" />
 </p>
 
 ---
@@ -20,27 +20,27 @@
 
 Why manually check flight prices when you can automate the process?
 
-**Ethiopian Airlines Flight Scraper** is a Python-based web scraping project that uses Playwright to collect publicly displayed flight information from the [Ethiopian Airlines website](https://www.ethiopianairlines.com/).
+**Ethiopian Airlines Flight Scraper** is a Python-based web scraping project and web dashboard that uses Playwright to collect publicly displayed flight deals from the [Ethiopian Airlines website](https://www.ethiopianairlines.com/).
 
-It launches a headless Chromium browser, loads the website, extracts flight information, and returns the collected data in JSON format. The project also saves the results locally as `flights.json`, making the data easier to reuse in other applications.
+It launches a headless Chromium browser, extracts flight routes, dates, and fares, saves the results locally as `flights.json`, and displays them in a responsive HTML/CSS interface.
 
 ## ✨ Features
 
 - **Dynamic Web Scraping:** Uses Playwright to interact with JavaScript-rendered web pages.
 - **Headless Browser:** Runs Chromium in the background without opening a visible browser window.
+- **Responsive Web Dashboard:** Renders scraped flight deals in a styled HTML/CSS card grid.
 - **Flight Information Extraction:** Collects route, date, and price information from displayed flight cards.
-- **Flask API:** Provides HTTP endpoints for accessing scraped data.
-- **JSON Export:** Automatically saves extracted information to `flights.json`.
-- **Text Cleaning:** Handles non-breaking spaces (`\u00a0`) to improve data readability.
+- **Flask API & JSON Export:** Provides HTTP endpoints and saves extracted data to `flights.json`.
+- **Cloud-Ready Deployment:** Configured with `render.yaml` and `Procfile` for deployment on Render.
 
 ## 🛠️ Technologies
 
 | Technology | Purpose                             |
 | :--------- | :---------------------------------- |
 | Python     | Main programming language           |
-| Flask      | API and web server                  |
+| Flask      | Web server, template rendering, API |
 | Playwright | Browser automation and web scraping |
-| Chromium   | Headless browser                    |
+| HTML / CSS | Responsive frontend dashboard       |
 | JSON       | Data storage and API response       |
 
 ## 📂 Project Structure
@@ -48,9 +48,13 @@ It launches a headless Chromium browser, loads the website, extracts flight info
 ```text
 ethiopian-airlines-scraper/
 │
+├── templates/
+│   └── index.html      # Styled HTML & CSS flight dashboard
 ├── app.py              # Flask application and scraper logic
-├── requirements.txt    # Python dependencies
 ├── flights.json        # Generated flight data (created after scraping)
+├── requirements.txt    # Python dependencies
+├── Procfile            # Process file for cloud deployment
+├── render.yaml         # Render deployment configuration
 └── README.md           # Project documentation
 ```
 
@@ -94,31 +98,16 @@ playwright install chromium
 python app.py
 ```
 
-The Flask development server will start at: `http://127.0.0.1:5000`
+Open your browser and visit: `http://127.0.0.1:5000`
 
-## 🔗 API Endpoints
+## 🔗 Routes & API Endpoints
 
-The application provides the following endpoints:
+| Method | Endpoint       | Description                                               |
+| :----- | :------------- | :-------------------------------------------------------- |
+| GET    | `/`            | Renders the styled HTML/CSS flight deals dashboard        |
+| GET    | `/api/flights` | Scrapes live flight cards and returns the data as JSON    |
 
-| Method | Endpoint  | Description                                      |
-| :----- | :-------- | :----------------------------------------------- |
-| GET    | `/`       | Displays the application status                  |
-| GET    | `/scrape` | Scrapes flight information and returns JSON data |
-
-### Check application status
-
-Open: `http://127.0.0.1:5000/`
-
-Expected response:
-```text
-Scraper is live! Go to /scrape to get the data.
-```
-
-### Scrape flight information
-
-Open: `http://127.0.0.1:5000/scrape`
-
-The application will launch Chromium, collect the available flight information, save the results to `flights.json`, and return the data as JSON.
+*(Note: Update the endpoint table above if you kept `/scrape` instead of `/api/flights` in your `app.py`.)*
 
 ### Example JSON Response
 
@@ -136,15 +125,11 @@ The application will launch Chromium, collect the available flight information, 
 
 ## ⚙️ How It Works
 
-The scraper follows a straightforward workflow:
-
-1. **Launches Chromium:** Playwright starts a headless browser.
-2. **Loads the Website:** Navigates to the Ethiopian Airlines website.
-3. **Finds Flight Cards:** Locates elements containing flight information using `data-test` attributes.
-4. **Extracts Data:** Reads routes, dates, and prices from each card.
-5. **Cleans Text:** Replaces unwanted Unicode spacing for cleaner output.
-6. **Exports Results:** Saves the collected information to `flights.json`.
-7. **Returns JSON:** Flask sends the extracted data as an HTTP response.
+1. **Serves the Frontend:** Flask renders `templates/index.html` immediately on page load.
+2. **Launches Chromium:** Playwright starts a headless browser in the background.
+3. **Loads the Website:** Navigates to the Ethiopian Airlines website and waits for flight cards (`div[data-test="card-container"]`).
+4. **Extracts & Cleans Data:** Reads routes, dates, and prices from each card and cleans spacing.
+5. **Exports & Displays:** Saves results to `flights.json` and dynamically populates the CSS grid cards.
 
 ## ⚠️ Limitations
 
@@ -153,16 +138,13 @@ The scraper follows a straightforward workflow:
 - Flight availability and prices can change at any time.
 - The scraper does not book flights or guarantee price accuracy.
 - Website loading times and anti-automation protections may affect execution.
-- The extracted information depends on the flight cards available on the loaded page.
 
 ## 🔮 Future Improvements
 
-Potential improvements include:
 - Search flights using custom origin and destination parameters.
-- Filter flights by date and price.
-- Schedule automatic scraping.
+- Filter flights by date, cabin class, and maximum price.
+- Schedule automatic scraping with background jobs.
 - Store historical flight prices in a database.
-- Build a frontend dashboard for displaying flight information.
 - Integrate price-change notifications through Telegram.
 
 ## 👨‍💻 Author
@@ -195,4 +177,3 @@ Please respect the website's terms of use, applicable policies, and scraping res
 <p align="center">
   <strong>Built with Python, curiosity, and a little automation. ✈️</strong>
 </p>
-```
