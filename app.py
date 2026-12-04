@@ -16,7 +16,9 @@ def home():
 def scrape_flights():
   try:
     with sync_playwright() as p:
-      browser = p.chromium.launch(headless=True)
+      browser = p.chromium.launch(
+    headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"]
+)
       page = browser.new_page()
       page.goto('https://www.ethiopianairlines.com/en-et/', wait_until='networkidle')
       page.wait_for_selector('div[data-test="card-container"]', timeout=15000)
