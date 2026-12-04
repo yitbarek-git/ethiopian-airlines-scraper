@@ -1,154 +1,64 @@
-
-from flask import Flask, jsonify
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 import os
-import json
+from flask import Flask, jsonify, render_template
+from playwright.sync_api import sync_playwright
 
 app = Flask(__name__)
 
-URL = "https://www.ethiopianairlines.com/en-et/"
-SELECTOR = 'div[data-test="card-container"]'
 
+# Route 1: Serves the styled HTML page immediately
 @app.route('/')
+def home():
+  return render_template('index.html')
+
+
+# Route 2: Scrapes the data and returns JSON for the webpage to load
+@app.route('/api/flights')
 def scrape_flights():
+  try:
+    with sync_playwright() as p:
+      browser = p.chromium.launch(headless=True)
+      page = browser.new_page()
+      page.goto('https://www.ethiopianairlines.com/en-et/', wait_until='networkidle')
+      page.wait_for_selector('div[data-test="card-container"]', timeout=15000)
 
-    try:
-        with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
+      flights_data = []
+      cards = page.query_selector_all('div[data-test="card-container"]')
 
-            try:
-                page = browser.new_page()
-                page.set_default_timeout(15000)
+      for card in cards:
+        try:
+          card_text = card.inner_text()
+          lines = [
+              line.strip() for line in card_text.split('\n') if line.strip()
+          ]
 
-                print("Loading Ethiopian Airlines website...")
+          route = lines[0] if len(lines) > 0 else 'Unknown Route'
 
-                response = page.goto(
-                    URL,
-                    wait_until="commit",
-                    timeout=30000
-                )
+          price = 'Unknown Price'
+          for line in lines:
+            if 'ETB' in line:
+              price = line
+              break
 
-                if response and response.status >= 400:
-                    return jsonify({
-                        "error": "Airline website returned an unsuccessful response.",
-                        "status_code": response.status
-                    }), 502
+          date = 'Unknown Date'
+          for line in lines:
+            if '-' in line and (
+                '2026' in line or '2027' in line or '2025' in line
+            ):
+              date = line
+              break
 
-                print("Waiting for flight cards...")
+          flights_data.append({'route': route, 'dates': date, 'price': price})
+        except Exception as e:
+          print(f'Error scraping a card: {e}')
+          continue
 
-                try:
-                    page.wait_for_selector(
-                        SELECTOR,
-                        state="attached",
-                        timeout=20000
-                    )
+      browser.close()
+      return jsonify(flights_data)
 
-                except PlaywrightTimeoutError:
-                    print("No flight cards found.")
-                    print("Page title:", page.title())
-                    print("Page URL:", page.url)
-                    print("Page content:", page.locator("body").inner_text()[:2000])
-
-                    return jsonify({
-                        "error": "No flight cards found.",
-                        "message": "The airline website may have changed its structure or does not display flight cards."
-                    }), 404
-
-                cards = page.locator(SELECTOR)
-                flights_data = []
-
-                print(f"Found {cards.count()} flight cards.")
-
-                for index in range(cards.count()):
-
-                    try:
-                        card_text = cards.nth(index).inner_text()
-
-                        lines = [
-                            line.strip()
-                            for line in card_text.splitlines()
-                            if line.strip()
-                        ]
-
-                        if not lines:
-                            continue
-
-                        origin = lines[0]
-                        destination = lines[1] if len(lines) > 1 else ""
-
-                        if origin.lower().endswith("to") and destination:
-                            route = f"{origin} {destination}"
-                        elif destination:
-                            route = f"{origin} to {destination}"
-                        else:
-                            route = origin
-
-                        route = route.replace(")to", ") to")
-
-                        price = next(
-                            (
-                                line.replace('\u00a0', ' ')
-                                for line in lines
-                                if "ETB" in line.upper()
-                            ),
-                            None
-                        )
-
-                        date = next(
-                            (
-                                line
-                                for line in lines
-                                if "-" in line and "202" in line
-                            ),
-                            None
-                        )
-
-                        flights_data.append({
-                            "route": route,
-                            "dates": date,
-                            "price": price
-                        })
-
-                    except Exception as e:
-                        print(f"Skipping card {index}: {e}")
-
-                if not flights_data:
-                    return jsonify({
-                        "error": "Flight cards found, but no usable flight data was extracted."
-                    }), 422
-
-                with open("flights.json", "w", encoding="utf-8") as file:
-                    json.dump(
-                        flights_data,
-                        file,
-                        indent=4,
-                        ensure_ascii=False
-                    )
-
-                return jsonify({
-                    "count": len(flights_data),
-                    "flights": flights_data
-                }), 200
-
-            finally:
-                browser.close()
-
-    except PlaywrightTimeoutError as e:
-        print("Browser timeout:", e)
-
-        return jsonify({
-            "error": "The airline website took too long to respond."
-        }), 504
-
-    except Exception as e:
-        print("Scraping error:", e)
-
-        return jsonify({
-            "error": "Scraping failed.",
-            "details": str(e)
-        }), 500
+  except Exception as e:
+    return jsonify({'error': str(e)}), 500
 
 
 if __name__ == '__main__':
-    port = int(os.environ.get("PORT", 5000))
-    app.run(host='0.0.0.0', port=port)
+  port = int(os.environ.get('PORT', 5000))
+  app.run(host='0.0.0.0', port=port, debug=True)
